@@ -1,0 +1,25 @@
+# Compiled files
+target/
+*.class
+*.jar
+*.war
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets
+src/main/resources/application.properties
+
+# Temp files
+*.tmp
+*~

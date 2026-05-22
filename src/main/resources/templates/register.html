@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Register</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+    <nav><div class="container"><a href="/" class="logo">📚 BookStore</a><div><a href="/">Home</a><a href="/cart">Cart</a><a href="/login">Login</a></div></div></nav>
+    <div class="container"><div style="max-width:400px;margin:2rem auto"><h2>Register</h2><div th:if="${error}" class="error" th:text="${error}"></div>
+    <form method="post"><input type="text" name="username" placeholder="Username" required><input type="email" name="email" placeholder="Email" required><input type="password" name="password" placeholder="Password" required><input type="password" name="confirmPassword" placeholder="Confirm Password" required><button type="submit" class="btn">Register</button></form>
+    <p>Already have an account? <a href="/login">Login</a></p></div></div>
+</body>
+</html>

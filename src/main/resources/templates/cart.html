@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Your Cart</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+    <nav><div class="container"><a href="/" class="logo">📚 BookStore</a>
+    <div><a href="/">Home</a><a href="/cart">Cart</a>
+    <span th:if="${session.userId == null}"><a href="/login">Login</a></span>
+    <span th:if="${session.userId != null}"><span th:text="${session.username}"></span><a href="/logout">Logout</a></span>
+    </div></div></nav>
+    <div class="container">
+        <h1>Your Cart</h1>
+        <table><thead><tr><th>Book</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+        <tbody><tr th:each="item : ${cartItems}"><td th:text="${item.bookTitle}">Book</td><td>$<span th:text="${item.bookPrice}">0</span></td><td th:text="${item.quantity}">1</td><td>$<span th:text="${item.bookPrice * item.quantity}">0</span></td><td><a th:href="'/cart/remove/' + ${item.id}" class="btn">Remove</a></td></tr></tbody>
+        </table>
+        <p><strong>Total: $<span th:text="${total}">0</span></strong></p>
+        <a href="/checkout" class="btn">Proceed to Checkout</a><a href="/" class="btn">Continue Shopping</a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Book Details</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+    <nav><div class="container"><a href="/" class="logo">📚 BookStore</a>
+    <div><a href="/">Home</a><a href="/cart">Cart</a>
+    <span th:if="${session.userId == null}"><a href="/login">Login</a></span>
+    <span th:if="${session.userId != null}"><span th:text="${session.username}"></span><a href="/logout">Logout</a></span>
+    </div></div></nav>
+    <div class="container">
+        <div class="book-card"><h1 th:text="${book.title}">Title</h1><p th:text="${book.author}">Author</p><p th:text="${book.description}">Description</p><p>$<span th:text="${book.price}">0</span></p>
+        <form th:if="${loggedIn}" method="post" action="/cart/add"><input type="hidden" name="bookId" th:value="${book.id}"><button type="submit" class="btn">Add to Cart</button></form>
+        <a th:if="not ${loggedIn}" href="/login" class="btn">Login to Add to Cart</a><a href="/" class="btn">Back to Books</a></div>
+    </div>
+</body>
+</html>

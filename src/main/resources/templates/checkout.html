@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><title>Checkout</title><link rel="stylesheet" href="/css/style.css"></head>
+<body>
+    <nav><div class="container"><a href="/" class="logo">📚 BookStore</a>
+    <div><a href="/">Home</a><a href="/cart">Cart</a>
+    <span th:if="${session.userId == null}"><a href="/login">Login</a></span>
+    <span th:if="${session.userId != null}"><span th:text="${session.username}"></span><a href="/logout">Logout</a></span>
+    </div></div></nav>
+    <div class="container">
+        <h1>Checkout</h1>
+        <h3>Order Summary</h3>
+        <table><thead><tr><th>Book</th><th>Quantity</th><th>Price</th></tr></thead>
+        <tbody><tr th:each="item : ${cartItems}"><td th:text="${item.bookTitle}">Book</td><td th:text="${item.quantity}">1</td><td>$<span th:text="${item.bookPrice * item.quantity}">0</span></td></tr></tbody>
+        </table>
+        <p><strong>Total: $<span th:text="${total}">0</span></strong></p>
+        <form method="post" action="/checkout/confirm"><button type="submit" class="btn">Place Order</button></form>
+    </div>
+</body>
+</html>
